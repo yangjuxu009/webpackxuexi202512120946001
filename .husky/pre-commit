@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 运行 lint-staged（检查并修复暂存的文件）
+pnpm lint-staged
+
+# 运行 TypeScript 类型检查
+echo "🔍 正在进行 TypeScript 类型检查..."
+pnpm type-check
+
+# 如果类型检查失败，提交会被阻止
+if [ $? -ne 0 ]; then
+  echo "❌ TypeScript 类型检查失败，请修复类型错误后再提交"
+  exit 1
+fi
+
+echo "✅ 所有检查通过，准备提交"

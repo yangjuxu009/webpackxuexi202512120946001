@@ -1,0 +1,19 @@
+// 首页 Less 样式
+@import '../styles/variables.less';
+
+.home-page {
+  // 特性卡片悬停效果
+  .feature-card {
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  // 使用 Less 变量
+  .tech-tag {
+    color: @primary-color;
+    border-color: @primary-color;
+  }
+}

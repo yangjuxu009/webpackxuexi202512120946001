@@ -1,0 +1,25 @@
+# Prettier 忽略文件
+
+# 依赖
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# 构建产物
+dist/
+build/
+*.log
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# 其他配置文件
+.env
+.env.local
+.env.*.local

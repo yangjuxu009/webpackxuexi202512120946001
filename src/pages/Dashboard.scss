@@ -1,0 +1,30 @@
+// 仪表盘 Sass 样式
+@use '../styles/variables.scss' as vars;
+
+.dashboard-page {
+  // 统计卡片样式
+  .statistic-card {
+    @include vars.card-style;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  // 使用 Sass 变量
+  .trend-up {
+    color: vars.$success-color;
+  }
+
+  .trend-down {
+    color: vars.$error-color;
+  }
+
+  // 使用响应式 Mixin
+  @include vars.respond-to(mobile) {
+    .statistic-card {
+      margin-bottom: vars.$spacing-sm;
+    }
+  }
+}

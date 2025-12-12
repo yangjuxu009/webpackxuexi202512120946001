@@ -1,0 +1,35 @@
+.quill-container {
+  :global {
+    /* 在 CSS 文件中 */
+    .ql-container {
+      background-color: #3c4061;
+
+      /* 浅蓝色背景 */
+    }
+
+    /* 或更精确地控制内容区域 */
+    .ql-editor {
+      background-color: #e7eaff33;
+      color: #e6e6e6;
+      border-radius: 17px;
+
+      a {
+        color: #ffdf8e;
+      }
+
+      /* 浅黄色背景 */
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .ql-container {
+        background-color: #212529;
+        /* 深色背景 */
+      }
+
+      .ql-editor {
+        background-color: #343a40;
+        /* 深色背景 */
+      }
+    }
+  }
+}

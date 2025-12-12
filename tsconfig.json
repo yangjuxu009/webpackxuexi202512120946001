@@ -1,0 +1,71 @@
+{
+  // TypeScript 编译配置文件
+  "compilerOptions": {
+    // 目标 JavaScript 版本
+    "target": "ES2020",
+
+    // 使用的 JavaScript 库
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+
+    // 模块系统：使用 ESNext 让 webpack 处理模块
+    "module": "ESNext",
+
+    // 模块解析策略：Node.js 风格
+    "moduleResolution": "node",
+
+    // 允许导入 .json 文件
+    "resolveJsonModule": true,
+
+    // 允许使用 CommonJS 和 ES6 模块互操作
+    "esModuleInterop": true,
+
+    // 允许导入没有默认导出的模块
+    "allowSyntheticDefaultImports": true,
+
+    // 启用所有严格类型检查选项
+    "strict": true,
+
+    // 跳过库文件的类型检查（提升编译速度）
+    "skipLibCheck": true,
+
+    // JSX 支持：React 17+ 的新 JSX 转换
+    "jsx": "react-jsx",
+
+    // 输出目录
+    "outDir": "./dist",
+
+    // 基础目录
+    "baseUrl": "./",
+
+    // 路径映射（方便导入）
+    "paths": {
+      "@/*": ["src/*"],
+      "@components/*": ["src/components/*"],
+      "@pages/*": ["src/pages/*"],
+      "@styles/*": ["src/styles/*"],
+      "@utils/*": ["src/utils/*"]
+    },
+
+    // 允许未使用的标签
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+
+    // 允许导入 JavaScript 文件
+    "allowJs": true,
+
+    // 生成 source map
+    "sourceMap": true,
+
+    // 强制文件名大小写一致
+    "forceConsistentCasingInFileNames": true,
+
+    // 启用装饰器（用于某些库）
+    "experimentalDecorators": true
+  },
+
+  // 包含的文件
+  "include": ["src/**/*"],
+
+  // 排除的文件
+  "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+}
