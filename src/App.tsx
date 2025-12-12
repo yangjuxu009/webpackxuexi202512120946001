@@ -1,13 +1,13 @@
 // 主应用组件
-import React, { useState } from 'react';
-import { ConfigProvider } from 'antd';
+import React, { useState, lazy, Suspense } from 'react';
+import { ConfigProvider, Spin } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 
-// 导入页面组件
-import Home from './pages/Home';
-import Dashboard from './pages/Dashboard';
-// import RichEditor from './pages/richEditor/RichEditor';
-import RichEditorcopy from './pages/richEditor/RichEditorcopy';
+// 懒加载页面组件（按需加载，大幅减少初始打包体积）
+// 只有在切换到对应页面时才会加载该页面的代码
+const Home = lazy(() => import('./pages/Home'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const RichEditorcopy = lazy(() => import('./pages/richEditor/RichEditorcopy'));
 
 // 导入 Ant Design 样式
 import 'antd/dist/reset.css';
@@ -18,6 +18,20 @@ type PageType = 'home' | 'dashboard' | 'editor';
 const App: React.FC = () => {
   // 当前页面状态
   const [currentPage, setCurrentPage] = useState<PageType>('home');
+
+  // 加载中组件
+  const LoadingFallback = () => (
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '400px'
+      }}
+    >
+      <Spin size="large" tip="加载中..." />
+    </div>
+  );
 
   // 渲染当前页面
   const renderPage = () => {
@@ -79,7 +93,10 @@ const App: React.FC = () => {
         </nav>
 
         {/* 页面内容 */}
-        <main className="container mx-auto px-4">{renderPage()}</main>
+        <main className="container mx-auto px-4">
+          {/* Suspense 包裹懒加载组件，提供加载中的 UI */}
+          <Suspense fallback={<LoadingFallback />}>{renderPage()}</Suspense>
+        </main>
       </div>
     </ConfigProvider>
   );
